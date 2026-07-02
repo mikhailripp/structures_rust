@@ -1,0 +1,56 @@
+[package]
+name = "meta-mission"
+version = "0.1.0"
+edition = "2024"
+autobenches = false
+
+[lib]
+bench = false
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[profile.release]
+lto = true
+debug = 1
+
+[profile.bench]
+lto = true
+debug = 1
+
+[dependencies]
+# wide can be used for the exercise sheet
+wide = "1.5"
+
+# these can _not_ be used (would fail in the CI)
+rand = { version = "0.10", optional = true }
+rand_xoshiro = { version = "0.8", optional = true }
+hashbrown = { version = "0.15", optional = true }
+
+[dev-dependencies]
+criterion = "0.6"
+ntest = "0.9"
+flate2 = "1.0"
+
+[features]
+default = ["evaluate"]
+evaluate = ["rand", "rand_xoshiro", "hashbrown"]
+
+[[bench]]
+name = "counting"
+harness = false
+
+[[bench]]
+name = "shortest_path"
+harness = false
+
+[[bench]]
+name = "heapsort"
+harness = false
+
+[[bench]]
+name = "queries"
+harness = false
+
+[[bench]]
+name = "parentheses"
+harness = false

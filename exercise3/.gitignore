@@ -1,0 +1,7 @@
+/target
+/test
+
+
+*.aux
+*.log
+*.out
